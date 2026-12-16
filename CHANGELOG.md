@@ -1,6 +1,7 @@
 # Changelog
 
 ## Sin publicar
+- SCRUM-89: versión de escritorio (`desktop/`, Electron) para Mac y Windows, gratuita y sin nube: el mismo servidor y cliente, con PGlite en lugar de PostgreSQL y memoria local en lugar de Redis. Se publica en Releases con etiquetas `desktop-v*`; CI repite las pruebas sobre los sustitutos locales.
 - SCRUM-88: Dependabot actualiza juntos los paquetes de OpenTelemetry (actualizados por separado dejan dos copias de `@opentelemetry/api` y rompen el build) e ignora los saltos de versión mayor también en las acciones de GitHub, como `azure/login` v3 en el pipeline de despliegue.
 - SCRUM-87: se corrigen las 7 alertas de Dependabot (2 críticas en tinypool, vitest, @vitest/mocker, minimatch y @opentelemetry/core): vitest y @vitest/coverage-v8 a 5.1.0 y `overrides` para @opentelemetry/core 2.12.0 y minimatch 11.0.5 en typescript-estree. `npm audit` queda en 0 y las 294 pruebas pasan. Dependabot ignora los saltos de versión mayor, que se revisan a mano.
 - SCRUM-86: licencia PolyForm Noncommercial 1.0.0 (`LICENSE`): se puede ver, ejecutar, estudiar y modificar sin fines comerciales; no se puede usar para vender sin permiso del autor. Campo `license` en los `package.json` y sección Licencia en el README.

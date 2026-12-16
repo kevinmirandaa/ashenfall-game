@@ -56,7 +56,7 @@ describe('límites de tasa', () => {
     expect((await login(app, '10.0.1.3', 'otra@test.invalid')).statusCode).toBe(401);
   });
 
-  it('con Redis, un contador por cuenta que quedó sin caducidad vuelve a caducar', async () => {
+  it.skipIf(process.env['LOCAL_BACKEND'] === '1')('con Redis, un contador por cuenta que quedó sin caducidad vuelve a caducar', async () => {
     const namespace = `test-${randomUUID()}-`;
     const app = await start({ ...OPEN, loginPerAccountPerMinute: 1, redis, namespace });
     const key = `${namespace}login:${createHash('sha256').update(body.email).digest('hex')}`;
@@ -75,7 +75,7 @@ describe('límites de tasa', () => {
     expect((await me()).statusCode).toBe(429);
   });
 
-  it('con Redis, el contador se comparte entre réplicas', async () => {
+  it.skipIf(process.env['LOCAL_BACKEND'] === '1')('con Redis, el contador se comparte entre réplicas', async () => {
     const shared = { ...OPEN, authPerMinute: 2, redis, namespace: `test-${randomUUID()}-` };
     const replicaA = await start(shared);
     const replicaB = await start(shared);

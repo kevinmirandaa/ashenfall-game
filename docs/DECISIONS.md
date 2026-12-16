@@ -134,3 +134,7 @@ Petición del usuario (7 nov 2026). **Reemplaza** los obstáculos fijos por aren
 **Menú del pueblo.** La referencia nueva (1556×1011) no es 16:9: se amplía a los lados con un degradado oscuro de sus bordes, sin deformar ni mover nada, y se reduce a 1280×720. El nombre, el nivel con su barra y las monedas se escriben encima con datos reales. El Arsenal se ilumina al pasar el ratón (copia luminosa de su fachada con parpadeo de velas y chispas) y el pueblo tiene nubes, niebla, humo de chimeneas, murciélagos y luces que parpadean. El personaje elegido sigue de pie en el centro.
 
 **Carga de texturas.** Una partida que llega antes de terminar `preload` (al reanudar al abrir la página) espera a que acabe en lugar de dibujarse sin sprites.
+
+## SCRUM-89 — Versión de escritorio sin Azure
+
+Tras la evaluación se deja de pagar la nube y el juego se distribuye como aplicación. **Electron** ejecuta el `buildApp` de siempre dentro de la app y abre el cliente en su ventana. PostgreSQL se sustituye por **PGlite** (PostgreSQL embebido: mismas migraciones y consultas; una sola sesión, así que las consultas se turnan) y Redis por `MemoryRedis` (un solo proceso). Se descartó reescribir en Rust por decisión del usuario. El servidor solo atiende a este equipo; la red local se abre a petición desde el menú y va sin cifrar (HTTP), así que es para redes de confianza. La versión para servidor (Docker, Azure, `v1.0.0`) no cambia.
