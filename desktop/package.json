@@ -59,5 +59,8 @@
       ],
       "category": "Game"
     }
+  },
+  "overrides": {
+    "cross-spawn": "7.1.2"
   }
 }
