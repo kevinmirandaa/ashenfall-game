@@ -22,3 +22,7 @@ README.txt
 
 # Guía personal para presentar: no forma parte de la entrega
 guia-personal/
+desktop/dist/
+desktop/client/
+desktop/migrations/
+desktop/release/

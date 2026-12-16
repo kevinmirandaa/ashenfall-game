@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import pg from 'pg';
 import { migrate } from '../db/migrate.js';
+import { createEmbeddedPool } from '../local/embedded-pool.js';
 
 const ADMIN_URL = process.env['DATABASE_URL'] ?? 'postgres://ashenfall@127.0.0.1:5432/ashenfall';
 
@@ -11,6 +12,17 @@ export interface TestDatabase {
 
 /** Crea un esquema propio y migrado, para que los archivos de prueba corran en paralelo sin interferir. */
 export async function createTestDatabase(): Promise<TestDatabase> {
+  // La versión de escritorio usa la base embebida: las mismas pruebas deben pasar sobre ella.
+  if (process.env['LOCAL_BACKEND'] === '1') {
+    const embedded = await createEmbeddedPool();
+    const connection = await embedded.connect();
+    try {
+      await migrate(connection);
+    } finally {
+      connection.release();
+    }
+    return { pool: embedded, destroy: () => embedded.end() };
+  }
   const schema = `test_${randomUUID().replaceAll('-', '')}`;
   const admin = new pg.Client({ connectionString: ADMIN_URL });
   await admin.connect();

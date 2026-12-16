@@ -26,10 +26,11 @@
     "ioredis": "6.0.0",
     "jose": "6.2.15",
     "pg": "8.23.1",
-    "ws": "8.22.1"
+    "ws": "8.23.3"
   },
   "devDependencies": {
     "@asyncapi/parser": "^3.6.6",
+    "@electric-sql/pglite": "0.6.3",
     "@opentelemetry/sdk-trace-base": "2.12.0",
     "@seriousme/openapi-schema-validator": "^2.11.0",
     "@types/node": "^22",

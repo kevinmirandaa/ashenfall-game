@@ -14,19 +14,34 @@
 </p>
 
 <p align="center">
-  <a href="https://ashenfall-server-prod.icytree-9cfd11e3.canadacentral.azurecontainerapps.io"><b>▶ Servidor en Azure</b></a> ·
-  <a href="https://ashenfall-server-prod.icytree-9cfd11e3.canadacentral.azurecontainerapps.io/docs">API (OpenAPI)</a> ·
+  <a href="https://github.com/kevinmirandaa/ashenfall-game/releases/latest"><b>⬇ Descargar el juego</b></a> ·
   <a href="entrega/Documentacion_ASHENFALL.pdf">Documentación en PDF</a> ·
   <a href="#el-juego">El juego</a>
 </p>
 
-> **El juego es el pretexto; lo que se construyó y se evalúa es el servidor.** ASHENFALL es un servidor autoritativo que aloja muchas partidas simultáneas de un duelo 1v1 por turnos y mantiene el estado de cada una consistente aunque los jugadores se desconecten, reintenten acciones o una instancia se reinicie. Versión evaluada: etiqueta **v1.0.0**.
+## Descargar y jugar
+
+Juego completo y gratuito para escritorio: no necesita nube, internet ni instalar bases de datos. La partida se guarda en tu computadora.
+
+| Sistema | Archivo en [Releases](https://github.com/kevinmirandaa/ashenfall-game/releases/latest) |
+|---|---|
+| Mac con chip Apple (M1 o posterior) | `ASHENFALL-…-mac-arm64.dmg` |
+| Mac con Intel | `ASHENFALL-…-mac-x64.dmg` |
+| Windows 10 u 11 | `ASHENFALL-…-win-x64.exe` |
+
+La app no está firmada con un certificado de pago, así que la primera vez el sistema avisa:
+- **Mac:** abre la app; cuando la bloquee, entra a Ajustes del Sistema → Privacidad y seguridad → **Abrir igualmente**.
+- **Windows:** en el aviso de SmartScreen, **Más información** → **Ejecutar de todas formas**.
+
+Para jugar entre dos: menú **Juego → Segundo jugador** (otra ventana en el mismo equipo) o **Juego → Jugar en red local** (el otro entra desde su navegador a la dirección que aparece).
+
+> **El juego es el pretexto; lo que se construyó y se evaluó en el curso es el servidor.** La entrega académica es la etiqueta **v1.0.0**, desplegada en Azure; ese despliegue se apagó al terminar la evaluación. La versión de escritorio usa el mismo servidor, las mismas reglas y el mismo cliente, con PostgreSQL embebido (PGlite) y la memoria del proceso en lugar de Redis.
 
 ## Guía rápida para el profesor
 
 | Qué busca | Dónde verlo |
 |---|---|
-| Servidor funcionando | [https://ashenfall-server-prod.icytree-9cfd11e3.canadacentral.azurecontainerapps.io](https://ashenfall-server-prod.icytree-9cfd11e3.canadacentral.azurecontainerapps.io) · [/docs](https://ashenfall-server-prod.icytree-9cfd11e3.canadacentral.azurecontainerapps.io/docs) · [/health/ready](https://ashenfall-server-prod.icytree-9cfd11e3.canadacentral.azurecontainerapps.io/health/ready) |
+| Juego funcionando | [Descargar y jugar](#descargar-y-jugar) |
 | Documentación de entrega (PDF) | [entrega/Documentacion_ASHENFALL.pdf](entrega/Documentacion_ASHENFALL.pdf) |
 | Cumplimiento del enunciado, punto por punto | [docs/cumplimiento-enunciado.md](docs/cumplimiento-enunciado.md) |
 | Correr el servidor en local | [Más abajo](#correr-el-servidor-en-local-en-menos-de-10-minutos) |
